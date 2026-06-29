@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор микронутриентов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1 class="app-heading">
+      Калькулятор поступления микронутриентов
+      <span>на низкокалорийной диете</span>
+    </h1>
+
+    <section class="controls" aria-label="Параметры рациона">
+      <div class="control-group">
+        <p class="section-label">Пол</p>
+        <div class="radio-row" role="radiogroup" aria-label="Пол">
+          <label class="radio-option">
+            <input type="radio" name="gender" value="female" checked>
+            <span>Женщина</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="gender" value="male">
+            <span>Мужчина</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <p class="section-label">Калорийность меню</p>
+        <div class="choice-row" id="kcal-choices" role="group" aria-label="Калорийность меню"></div>
+      </div>
+
+      <div class="control-group">
+        <p class="section-label">Тип меню</p>
+        <div class="choice-row" id="menu-choices" role="group" aria-label="Тип меню"></div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="show-menu-btn" class="btn-primary" disabled>
+          Показать меню
+        </button>
+        <div id="hint-box" class="hint-box">
+          Выберите калорийность и тип меню, затем нажмите «Показать меню».
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <div id="summary-pills" class="summary-pills"></div>
+
+      <div class="results-grid">
+        <div class="results-menu">
+          <h2 id="scenario-title" class="results-heading"></h2>
+          <div id="menu-cards"></div>
+          <div id="menu-disclaimer" class="menu-disclaimer"></div>
+        </div>
+
+        <div class="results-nutrients">
+          <h2 class="results-heading">Макро- и микронутриенты</h2>
+          <div id="nutrients-panel"></div>
+          <div id="indicator-legend" class="indicator-legend"></div>
+        </div>
+      </div>
+    </section>
+
+    <p id="load-error" class="load-error hidden" role="alert"></p>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
